@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routes import auth
+from db.base import Base
+from db.db import engine
+
 app = FastAPI()
 
 origins= ["http://localhost", "http://localhost:3000"]
@@ -18,3 +21,5 @@ app.include_router(auth.router, prefix="/auth")
 @app.get("/")
 def root():
     return "hello, world!"
+
+Base.metadata.create_all(engine)
